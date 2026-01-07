@@ -1,0 +1,299 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === ВИДЕО-ФОН === */
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #FFFFFF;
+  height: 100vh;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  background: transparent; /* Убираем фон, чтобы видео было видно */
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+}
+
+/* === ЛЕВАЯ ПАНЕЛЬ — ЖИТКОВО СТЕКЛО === */
+.sidebar {
+  width: 280px;
+  background: rgba(158, 158, 158, 0.7); /* Светло-серый, полупрозрачный */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar h2 {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+  color: #333;
+  font-weight: 600;
+}
+
+#newChatBtn {
+  width: 100%;
+  padding: 12px;
+  background: rgba(74, 144, 226, 0.8);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+#newChatBtn:hover {
+  background: rgba(58, 123, 213, 0.9);
+}
+
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.chat-item {
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  cursor: pointer;
+  color: #333;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.2s;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chat-item:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #B33;
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.delete-btn:hover {
+  opacity: 1;
+}
+
+/* === ОСНОВНОЙ ЧАТ — ЖИТКОВО СТЕКЛО === */
+.main-chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: rgba(51, 51, 51, 0.7); /* Темно-серый, полупрозрачный */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+/* Убираем ползунки */
+.messages::-webkit-scrollbar {
+  display: none;
+}
+.messages {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.welcome {
+  text-align: center;
+  color: #CCCCCC;
+  font-size: 1.2rem;
+  margin-top: 20vh;
+}
+
+.message {
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  animation: fadeIn 0.2s ease;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.user-message {
+  background: rgba(74, 144, 226, 0.8);
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.ai-message {
+  background: rgba(51, 51, 51, 0.8);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+/* Код */
+.ai-message pre {
+  background: rgba(26, 26, 26, 0.8);
+  padding: 12px;
+  border-radius: 8px;
+  margin: 10px 0;
+  overflow-x: auto;
+  position: relative;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.copy-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(51, 51, 51, 0.8);
+  color: white;
+  border: none;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.copy-btn:hover {
+  opacity: 1;
+}
+
+/* ПОЛЕ ВВОДА */
+.input-area {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 10px 0;
+}
+
+#messageInput {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 24px;
+  border: none;
+  background: rgba(30, 30, 30, 0.7);
+  color: white;
+  font-size: 1rem;
+  resize: none;
+  outline: none;
+  max-height: 120px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+#messageInput::placeholder {
+  color: #888;
+}
+
+#sendBtn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(74, 144, 226, 0.8);
+  color: white;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+#sendBtn:hover {
+  background: rgba(58, 123, 213, 0.9);
+}
+
+/* АДАПТИВНОСТЬ */
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    left: -100%;
+    top: 0;
+    z-index: 10;
+    transition: left 0.3s ease;
+  }
+
+  .main-chat {
+    height: 100vh;
+  }
+
+  .messages {
+    padding: 5px 0;
+  }
+
+  #sendBtn {
+    width: 50px;
+    height: 50px;
+    font-size: 0.9rem;
+  }
+}

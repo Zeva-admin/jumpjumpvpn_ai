@@ -1,0 +1,15 @@
+# render.yaml
+version: 1
+
+services:
+  - type: web
+    name: jumpjumpvpn-ai
+    runtime: python
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python app.py"
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false  # вы зададите его вручную в панели Render
+      - key: PYTHON_VERSION
+        value: "3.11.10"

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JumpJumpVPN AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- ВИДЕО-ФОН -->
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="{{ url_for('static', filename='images/home.mp4') }}" type="video/mp4">
+    Ваш браузер не поддерживает видео.
+  </video>
+
+  <div class="app-container">
+    <!-- ЛЕВАЯ ПАНЕЛЬ -->
+    <div class="sidebar">
+      <h2>Чаты</h2>
+      <button id="newChatBtn">+ Новый чат</button>
+      <div class="chat-list" id="chatList"></div>
+    </div>
+
+    <!-- ОСНОВНОЙ ЧАТ -->
+    <div class="main-chat">
+      <div class="messages" id="messages">
+        <div class="welcome">Здравствуйте! Чем могу помочь?</div>
+      </div>
+
+      <div class="input-area">
+        <textarea id="messageInput" placeholder="Введите сообщение..." rows="1"></textarea>
+        <button id="sendBtn">Отправить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
